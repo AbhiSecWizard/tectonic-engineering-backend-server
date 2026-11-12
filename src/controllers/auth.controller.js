@@ -181,20 +181,18 @@ const getAdminProfile = async (req, res) => {
 
   } catch (error) {
     console.error("Get Profile Error:", error);
-
+    
     return res.status(500).json({
       success: false,
       message: "Could not fetch profile.",
     });
   }
 };
-
 // ==========================================
 // 7. UPDATE OWN PROFILE
 // Name + Email
 // Super Admin Only
 // ==========================================
-
 const updateAdminProfile = async (req, res) => {
   try {
     // Check Super Admin role

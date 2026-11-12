@@ -666,9 +666,58 @@ const deleteProject = async (req, res) => {
 };
 
 
+// ==========================================
+// GET SINGLE PROJECT (PUBLIC WEBSITE)
+// GET /api/projects/website/:id
+// ==========================================
+
+const getWebsiteProjectById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid project ID",
+      });
+    }
+
+    const project = await Project.findOne({
+      _id: id,
+      showOnWebsite: true,
+    }).select(
+      "name category structureType services description location specs status coverImage images createdAt"
+    );
+
+    if (!project) {
+      return res.status(404).json({
+        success: false,
+        message: "Project not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: project,
+    });
+
+  } catch (error) {
+    console.error("Website Project Details Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch project details",
+    });
+  }
+};
+
+
+
 // =========================
 // EXPORTS
 // =========================
+
+
 
 module.exports = {
   createProject,
@@ -678,4 +727,5 @@ module.exports = {
   updateProject,
   toggleWebsiteVisibility,
   deleteProject,
+  getWebsiteProjectById
 };

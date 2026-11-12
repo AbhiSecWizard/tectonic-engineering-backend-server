@@ -46,6 +46,7 @@ app.use(
     origin: [
       "http://localhost:5173",
       "https://tectonic-engineering-admin.vercel.app",
+      "https://tectonifrontend.vercel.app"
     ],
     credentials: true,
   })
