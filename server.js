@@ -28,7 +28,7 @@ const applicationRoutes = require("./src/routes/applicationRoutes");
 // ==========================================
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT;
 
 app.disable("x-powered-by");
 
