@@ -7,7 +7,7 @@ const authorizeSuperAdmin = (req, res, next) => {
         message: "Unauthorized. Please login first.",
       });
     }
-
+     
     if (req.user.role !== "superadmin") {
       return res.status(403).json({
         success: false,
